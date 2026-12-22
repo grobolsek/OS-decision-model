@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{forest}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt, topsep=4pt}
+\renewcommand{\labelitemi}{$\bullet$}
+\captionsetup{font=small, labelfont=bf}
+\graphicspath{{figures/}}
+\setlength{\parskip}{4pt}
+
+% slovenski napisi
+\renewcommand{\figurename}{Slika}
+\renewcommand{\tablename}{Tabela}
+\renewcommand{\abstractname}{Povzetek}
+\renewcommand{\appendixname}{Priloga}
+\renewcommand{\contentsname}{Kazalo}
+
+\title{\textbf{Izbira teme za seminarsko nalogo}\\[4pt]
+\large Odločitveni sistemi -- 1. seminarska naloga: odločitveni model}
+\author{Matic Grobolšek}
+\date{december 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Prva seminarska naloga se začne z izbiro odločitvenega problema. Ta izbira je
+sama po sebi odločitveni problem, zato sem zanjo naredil odločitveni model. Model sem
+implementiral v Pythonu (pandas, seaborn). Od enajstih kandidatnih tem je ena
+neustrezna, tri so manjvredne. Med preostalimi sedmimi je najboljša tema
+\textbf{plezalna vrv} (83,1 točke), alternativa pa \textbf{rabljen avto}
+(72,8). Izbira je stabilna. Spremeni se le, če bi vrv kupil še pred oddajo
+seminarja ali če bi moral zbrati podatke za vseh 62 vrvi v trgovini.
+\end{abstract}
+
+% ===========================================================================
+\section{Opis problema}
+
+Izbrati je bilo potrebno realni odločitveni problem z vsaj
+\textbf{5 nemanjvrednimi variantami} in \textbf{10 ali več osnovnimi kriteriji}.
+Od izbire teme je odvisno, koliko časa bom porabil za zbiranje podatkov, ali
+bodo podatki objektivni in ali bo analiza sploh zanimiva.
+
+\paragraph{Variante} so kandidatne teme (tabela~\ref{tab:data}): rabljen avto,
+prenosnik, podjetje za delovno prakso, magistrski program, najem stanovanja v
+Ljubljani, plezališče za vikend izlet, pametni telefon, socialno omrežje, sistem
+ogrevanja hiše, AI asistent za študij/programiranje in plezalna vrv. Plezalno
+vrv trenutno res izbiram. V trgovini je na voljo 62 vrvi, po predizboru
+(enojna, 60--70\,m, 9,2--9,8\,mm, moj cenovni razred) jih ostane približno 15.
+Število kriterijev in delež kvantitativnih kriterijev sem izračunal iz seznama
+konkretnih kriterijev vsake teme.
+
+\paragraph{Omejitve.} Tema je \emph{neustrezna}, če ima manj kot 5 variant ali
+manj kot 10 kriterijev. Takšne teme ne bi izpolnjevale pogojev naloge. V mojem
+primeru je to bil \emph{AI asistent za študij/programiranje}.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/data.tex}
+\caption{Vrednosti osnovnih kriterijev za vse kandidatne teme.}
+\label{tab:data}
+\end{table}
+
+% ===========================================================================
+\section{Kriteriji in drevo}
+
+Model ima \textbf{10 osnovnih kriterijev}, združenih v tri izpeljana vozlišča
+(slika~\ref{fig:tree}, tabela~\ref{tab:criteria}). Dva kandidata za kriterij
+sem zavrgel. \emph{Aktualnost odločitve} se skoraj v celoti prekriva z
+uporabnostjo rezultata, zato bi isto lastnost štel dvakrat. \emph{Razumljivost
+za bralca} bi bila edini list vozlišča ``Predstavitev'', vozlišče z enim samim
+otrokom pa ničesar ne združuje.
+
+\begin{figure}[H]
+\centering
+\begin{forest}
+  for tree={draw, rounded corners, font=\small, align=center, edge={-},
+            l sep=10pt, s sep=4pt, inner sep=3pt,
+            grow'=east, parent anchor=east, child anchor=west, anchor=west,
+            edge path={\noexpand\path[\forestoption{edge}]
+              (!u.parent anchor) -- +(5pt,0) |- (.child anchor)\forestoption{edge label};}}
+  [\textbf{Primernost teme}
+    [\textbf{Izvedljivost}
+      [Dostopnost podatkov]
+      [Čas zbiranja podatkov]]
+    [\textbf{Ustreznost za nalogo}
+      [Št. variant]
+      [Št. kriterijev]
+      [Delež kvantitativnih kriterijev]
+      [Konfliktnost kriterijev]
+      [Možnost kaj-če analize]]
+    [\textbf{Vrednost teme}
+      [Uporabnost rezultata]
+      [Zanimivost]
+      [Originalnost]]
+  ]
+\end{forest}
+\caption{Hierarhično drevo kriterijev.}
+\label{fig:tree}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Izvedljivost}: koliko dela in tveganja prinaša zbiranje podatkov.
+  \item \textbf{Ustreznost za nalogo}: ali tema izpolnjuje zahteve naloge in
+        omogoča kakovostno analizo (objektivni podatki, trade-offi, kaj-če).
+  \item \textbf{Vrednost teme}: koliko mi tema osebno prinese (uporabnost,
+        zanimivost, originalnost).
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\input{tables/criteria.tex}
+\caption{Osnovni kriteriji.}
+\label{tab:criteria}
+\end{table}
+
+% ===========================================================================
+\section{Funkcije koristnosti}
+
+Vse vrednosti sem preslikal na lestvico 0--100 (slika~\ref{fig:utility},
+tabela~\ref{tab:utilities}). Uporabil sem štiri tipe funkcij:
+\begin{itemize}
+  \item \textbf{linearna}: najslabša vrednost dobi 0, najboljša 100. Ta tip sem
+        uporabil za uporabnost, zanimivost in originalnost (1 $\to$ 0,
+        5 $\to$ 100) ter za delež kvantitativnih kriterijev (koristnost je kar
+        odstotek);
+  \item \textbf{kvadratna} za čas zbiranja;
+  \item \textbf{odsekoma linearna} za število variant in število kriterijev;
+  \item \textbf{diskretna} za dostopnost, konfliktnost in možnost kaj-če
+        analize; vrednosti sem določil s poenostavljeno metodo MACBETH.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{utility_functions.pdf}
+\caption{Nelinearne funkcije koristnosti. Pike so vrednosti variant.}
+\label{fig:utility}
+\end{figure}
+
+\paragraph{Čas zbiranja podatkov:} $u(h) = 100\,(1-(h/12)^2)$. Nekaj ur
+zbiranja je pričakovanih, vsaka nadaljnja ura pa me stane več kot prejšnja,
+ker zmanjka časa za analizo in poročilo. Med 2 in 4\,h koristnost pade za 8
+točk, med 6 in 8\,h za 19, med 8 in 10\,h pa že za 25. Pri 12\,h je koristnost
+0.
+
+\paragraph{Število variant} ima \emph{optimum}. Pri večini kriterijev velja
+``več je bolje'' ali ``manj je bolje'', tu pa obstaja idealno območje, levo in
+desno od njega pa koristnost pada:
+\begin{itemize}
+  \item 4 variante ali manj ne izpolnijo pogoja naloge (koristnost 0);
+  \item pri natanko 5 variantah zadostuje ena manjvredna varianta, da tema pade
+        pod mejo (koristnost 40);
+  \item 8--12 variant je idealno (koristnost 100);
+  \item več variant pomeni nepregledne grafe (20 $\to$ 70, 40 $\to$ 30,
+        62 $\to$ 0).
+\end{itemize}
+Desni del pada počasi, ker več dela z zbiranjem že meri kriterij ``čas
+zbiranja''. Tako istega dela ne štejem dvakrat.
+
+\paragraph{Število kriterijev:} 10 $\to$ 70, 11 $\to$ 85, 12 $\to$ 95,
+13 $\to$ 100, pod 10 je koristnost 0. To je funkcija s \emph{padajočim mejnim
+prirastkom}: vsak dodatni kriterij prinese manj (+15, +10, +5), ker je bistveno
+izpolniti pogoj, dodatni kriteriji pa le še malo obogatijo model.
+
+\paragraph{MACBETH.} Pri kvalitativnih kriterijih številk nisem vpisal
+neposredno, ampak sem z besedami MACBETH-a primerjal privlačnost
+\emph{sosednjih} ravni (zelo šibka = 1, šibka = 2, zmerna = 3, močna = 4,
+zelo močna = 5, ekstremna = 6). Kategorije sem kumulativno seštel in normiral
+na 0--100 (tabela~\ref{tab:macbeth}). To je poenostavitev prave metode, ki
+primerja vse pare in lestvico izračuna z linearnim programom.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lllr}
+\toprule
+Kriterij & Prehod & Razlika & Koristnost \\
+\midrule
+Dostopnost podatkov & 1 $\to$ 2 & zmerna & 0 $\to$ 25 \\
+                    & 2 $\to$ 3 & močna  & 25 $\to$ 58 \\
+                    & 3 $\to$ 4 & zmerna & 58 $\to$ 83 \\
+                    & 4 $\to$ 5 & šibka  & 83 $\to$ 100 \\
+\midrule
+Konfliktnost        & 1 $\to$ 2 & šibka  & 0 $\to$ 20 \\
+                    & 2 $\to$ 3 & močna  & 20 $\to$ 60 \\
+                    & 3 $\to$ 4 & zmerna & 60 $\to$ 90 \\
+                    & 4 $\to$ 5 & zelo šibka & 90 $\to$ 100 \\
+\midrule
+Možnost kaj-če      & ne $\to$ delno & močna & 0 $\to$ 57 \\
+                    & delno $\to$ da & zmerna & 57 $\to$ 100 \\
+\bottomrule
+\end{tabular}
+\caption{Sodbe MACBETH in dobljene lestvice.}
+\label{tab:macbeth}
+\end{table}
+
+Pri dostopnosti podatkov je najpomembnejši prehod z 2 na 3. Pri oceni 2
+moram večino podatkov pridobiti z vprašanji ali oceniti sam, pri oceni 3 pa
+je večina že javno dostopnih. Pri konfliktnosti je ključen prehod z 2 na 3.
+Pod tem pragom ena varianta prekaša večino ostalih, zato analiza ne pokaže
+ničesar. Razlika med 4 in 5 pa je skoraj zanemarljiva.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/utilities.tex}
+\caption{Tabela koristnosti (0--100) ustreznih variant.}
+\label{tab:utilities}
+\end{table}
+
+% ===========================================================================
+\section{Neustrezne in manjvredne variante}
+
+\paragraph{Neustrezne.} AI asistent ima le 9 smiselnih kriterijev. Kriterij
+``študentski popust'' je že zajet v mesečni ceni, zato ga ni smiselno šteti
+posebej. Tema zato ne izpolnjuje pogoja in jo izločim, preden računam karkoli
+drugega.
+
+\paragraph{Manjvredne.} Varianta A je \emph{manjvredna} od B, če je B pri vseh
+kriterijih enaka ali boljša in vsaj pri enem strogo boljša. Takšna varianta ne
+more zmagati pri nobeni izbiri uteži. Primerjam koristnosti, ne surovih
+vrednosti, saj je tako smer vsakega kriterija že upoštevana. Pri številu variant
+je na primer 8 boljše od 15. Izločil sem tri variante (tabela~\ref{tab:dominance}).
+Dominanca stanovanja je tesna, saj je razlika pri številu variant le ena
+točka (89 proti 90).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Manjvredna & Dominira jo & Kjer je boljša (drugje enaka) \\
+\midrule
+Delovna praksa & Plezalna vrv & dostopnost, čas, št. variant, delež kvant., kaj-če \\
+Stanovanje & Ogrevanje & št. variant, št. kriterijev, delež kvant., konfliktnost, originalnost \\
+Pametni telefon & Prenosnik & št. kriterijev, delež kvant., konfliktnost, uporabnost, zanimivost \\
+\bottomrule
+\end{tabular}
+\caption{Manjvredne variante.}
+\label{tab:dominance}
+\end{table}
+
+Ostane \textbf{7 variant}, kar je več od zahtevanih pet. Slika~\ref{fig:profile}
+pokaže, da ima vsaka svoj profil. Avto in prenosnik sta ``varni'' temi, odlični
+pri izvedljivosti, a neoriginalni. Plezališče je originalno in zanimivo, a malo
+uporabno. Plezalna vrv je dobra povsod.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{profile.pdf}
+\caption{Koristnosti nemanjvrednih variant. Poudarjene so plezalna vrv, avto in
+plezališče.}
+\label{fig:profile}
+\end{figure}
+
+% ===========================================================================
+\section{Uteži}
+
+Uteži sem določil z \textbf{metodo swing} v vsakem vozlišču posebej. Kriterij,
+pri katerem mi največ pomeni izboljšava od najslabše do najboljše vrednosti
+med variantami, dobi 100 točk, ostali pa sorazmerno manj. Lokalna utež je
+delež točk v vozlišču, globalna pa zmnožek lokalnih uteži na poti od korena
+(tabela~\ref{tab:weights}).
+
+\begin{table}[H]
+\centering\small
+\input{tables/weights.tex}
+\caption{Uteži: točke swing, lokalne (znotraj vozlišča) in globalne uteži.}
+\label{tab:weights}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Ustreznost za nalogo (100) $>$ Vrednost teme (80) $>$
+        Izvedljivost (60).} Ocenjuje se analiza, zato je tema brez trade-offov
+        in kaj-če slaba ne glede na zanimivost. Izvedljivost je najmanj
+        pomembna, ker je razlika med najlažjo in najtežjo temo le nekaj ur.
+  \item \textbf{Konfliktnost (100)} je najpomembnejša v svoji veji. Brez
+        trade-offov sta map diagram in analiza občutljivosti prazna.
+  \item \textbf{Število kriterijev (15)} ima zelo nizko utež, ker imajo vse
+        ustrezne teme 10--12 kriterijev. Pri metodi swing ni pomembno, kako
+        pomemben je kriterij ``na splošno'', temveč kako pomembna je razlika
+        med najslabšo in najboljšo varianto.
+  \item \textbf{Uporabnost (100) $>$ zanimivost (90) $>$ originalnost (40).}
+        Model, ki ga res uporabim, je najbolj prepričljiv. Originalnost je
+        dobrodošla, ni pa sama sebi namen.
+\end{itemize}
+
+% ===========================================================================
+\section{Najboljša varianta in alternativa}
+
+Vrednost vsakega izpeljanega vozlišča je utežena vsota koristnosti njegovih
+otrok (linearni model), izračunana od listov proti korenu. Za zmagovalca je
+skupna ocena
+\[
+0{,}250 \cdot 82{,}1 + 0{,}417 \cdot 85{,}0 + 0{,}333 \cdot 81{,}5 = 83{,}1 .
+\]
+
+\begin{table}[H]
+\centering\small
+\input{tables/scores.tex}
+\caption{Koristnosti glavnih vej in skupna ocena.}
+\label{tab:scores}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{sort.pdf}
+\caption{Skupne ocene in prispevki glavnih vej (utež veje $\times$ koristnost
+veje).}
+\label{fig:sort}
+\end{figure}
+
+\textbf{Najboljša varianta je plezalna vrv (83,1)}, z več kot 10 točkami
+prednosti pred rabljenim avtom (72,8), prenosnikom (72,4) in plezališčem
+(70,4). Za \textbf{alternativo} sem izbral \textbf{rabljen avto}. Je na drugem
+mestu, njegov profil pa je drugačen: avto je klasična ``varna'' tema z
+odličnimi podatki in brez osebne vrednosti. Prenosnik je avtu preveč podoben,
+da bi bil smiselna druga alternativa.
+
+\paragraph{Plezalna vrv.}
+\begin{itemize}
+  \item \emph{Prednosti}: nobena veja ni slaba (82,1 / 85,0 / 81,5). Odločitev
+        trenutno res sprejemam (uporabnost 5), specifikacije vrvi so javne
+        (dostopnost 5), kriteriji si nasprotujejo (cena, teža, število padcev,
+        impregnacija), kaj-če analiza pa je realna (popust, akcija).
+  \item \emph{Slabosti}: le 10 kriterijev, kar je na sami meji. Zbiranje traja
+        7\,h, ker je variant veliko (15 po predizboru, v trgovini celo 62).
+        Nekateri kriteriji so binarni (dry, heat treated), barva pa je skoraj
+        nepomembna.
+\end{itemize}
+
+\paragraph{Rabljen avto.}
+\begin{itemize}
+  \item \emph{Prednosti}: podatki so zelo dostopni (avto.net), kriterijev je
+        12, večinoma kvantitativnih (cena, km, letnik, poraba), konfliktnost je
+        visoka in kaj-če je realen (popust pri pogajanju).
+  \item \emph{Slabosti}: najmanj originalna tema (1) in le srednje uporabna,
+        ker avta ta trenutek ne kupujem. Vrednost teme je 41,3, kar je pol manj
+        kot pri vrvi.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{differences_used_car.pdf}
+\caption{Utežene razlike med plezalno vrvjo in avtom (v točkah skupne ocene).}
+\label{fig:diff-car}
+\end{figure}
+
+Razlika 10,3 točke (slika~\ref{fig:diff-car}) prihaja skoraj v celoti iz
+vrednosti teme. Vrv pridobi pri uporabnosti (+7,3), zanimivosti (+3,3) in
+originalnosti (+2,9). Avto je boljši pri času zbiranja, številu variant,
+številu kriterijev in deležu kvantitativnih kriterijev, a skupaj le za 3,1
+točke.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{differences_climbing_crag.pdf}
+\caption{Utežene razlike med plezalno vrvjo in plezališčem.}
+\label{fig:diff-crag}
+\end{figure}
+
+Zanimiva je tudi primerjava s plezališčem (slika~\ref{fig:diff-crag}), ki je
+najoriginalnejša in najzanimivejša tema. Plezališče pridobi pri zanimivosti
+(+3,3) in originalnosti (+2,9). Vrv pa je boljša pri uporabnosti (+10,9),
+dostopnosti podatkov (+4,9) in kaj-če (+4,2). Izlet na plezališče je majhna
+odločitev, ki se ponavlja vsak vikend, nakup vrvi pa je enkraten in drag.
+
+% ===========================================================================
+\section{Analiza}
+
+\subsection{Map diagram}
+
+Map diagram (slika~\ref{fig:map}) prikazuje variante v dveh dimenzijah. Na osi
+$x$ je \emph{izvedljivost}, na osi $y$ pa \emph{korist} (Ustreznost in Vrednost
+teme, uteženi z njunima utežema). Na učinkoviti meji ležijo \textbf{plezalna
+vrv, rabljen avto in prenosnik}. Vse ostale teme so v obeh dimenzijah slabše od
+vsaj ene teme na meji:
+\begin{itemize}
+  \item plezališče in ogrevanje imata podobno korist kot avto, a sta precej
+        težje izvedljiva;
+  \item socialno omrežje je lahko izvedljivo, a prinese najmanj koristi;
+  \item vrv je med temami na meji daleč najkoristnejša. Za malo boljšo
+        izvedljivost (avto, prenosnik) bi se ji moral odpovedati za 15--18 točk
+        koristi.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{map.pdf}
+\caption{Map diagram: izvedljivost proti koristi z učinkovito mejo.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Analiza občutljivosti}
+
+Utež enega vozlišča sem spreminjal od 0 do 100\,\%, uteži ostalih pa so se
+sorazmerno prilagodile, tako da je vsota ostala 1 (kot pri vajah 4). Skupna
+ocena vsake variante je tako premica
+$\text{ocena}(w) = w\,v + \frac{1-w}{1-w_0}(S - w_0 v)$. Kjer se premici
+sekata, se zamenja zmagovalec.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{sensitivity_branches.pdf}
+\caption{Občutljivost glede na uteži glavnih vej. Pikčasta črta je trenutna
+utež, črtkana pa utež, pri kateri se zamenja zmagovalec.}
+\label{fig:sens-branches}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Izvedljivost} (trenutno 25\,\%): vrv ostane prva do 60\,\%,
+        nato zmaga prenosnik. Lahkost izvedbe bi mi morala biti pomembnejša od
+        vsega ostalega skupaj, kar ni realno.
+  \item \textbf{Ustreznost za nalogo} (42\,\%): vrv ostane prva do 75\,\%, nato
+        zmaga prenosnik, pri skoraj 100\,\% pa ogrevanje (najvišja
+        konfliktnost).
+  \item \textbf{Vrednost teme} (33\,\%): vrv je prva pri vsaki uteži nad
+        16\,\%. Če bi bila osebna vrednost teme nepomembna, bi zmagal
+        prenosnik, torej najbolj ``šolska'' tema.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{stability.pdf}
+\caption{Interval uteži, v katerem plezalna vrv ostane najboljša, za vsa
+vozlišča.}
+\label{fig:stability}
+\end{figure}
+
+Slika~\ref{fig:stability} povzame občutljivost za vsa vozlišča. Pri
+dostopnosti podatkov in kaj-če zmagovalca ne spremeni nobena utež, pri
+uporabnosti pa le utež, ki je praktično 0. Pri vseh ostalih kriterijih je meja daleč od trenutne uteži. Najmanj
+stabilni so trije kriteriji (slika~\ref{fig:sens-leaves}):
+\begin{itemize}
+  \item \textbf{Čas zbiranja}: pri uteži nad 41\,\% (trenutno 13\,\%) zmaga
+        prenosnik, nad 75\,\% pa socialno omrežje.
+  \item \textbf{Zanimivost}: pri uteži nad 42\,\% (trenutno 13\,\%) zmaga
+        plezališče.
+  \item \textbf{Originalnost}: pri uteži nad 25\,\% (trenutno 6\,\%) zmaga
+        plezališče. Relativno je to največja potrebna sprememba (štirikratnik),
+        a še vedno nerealna.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{sensitivity_leaves.pdf}
+\caption{Občutljivost za izbrane osnovne kriterije.}
+\label{fig:sens-leaves}
+\end{figure}
+
+Pri osnovnih kriterijih bi se morala utež za spremembo zmagovalca vsaj
+potrojiti, pri glavnih vejah pa vsaj skoraj podvojiti (ustreznost
+42\,\% $\to$ 75\,\%) ali prepoloviti (vrednost teme 33\,\% $\to$ 16\,\%).
+Zato \textbf{model ni občutljiv} in je izbira plezalne vrvi zanesljiva.
+
+% ===========================================================================
+\section{Kaj-če analiza}
+
+Spremembe morajo biti realne. Število kriterijev in originalnost teme se ne
+spremenita. Dostopnost, čas zbiranja, število variant in uporabnost pa se lahko
+spremenijo, če se spremenijo okoliščine. Preizkusil sem pet scenarijev:
+
+\begin{enumerate}[label=\textbf{\Alph*}]
+  \item Vrv kupim še pred oddajo seminarja: uporabnost 5 $\to$ 2.
+  \item Ne naredim predizbora in moram zbrati podatke za vseh 62 vrvi v
+        trgovini: število variant 15 $\to$ 62, čas 7\,h $\to$ 12\,h.
+  \item Za avto najdem izvoz oglasov z avto.net: čas 6\,h $\to$ 3\,h.
+  \item Kot C, poleg tega pa letos res kupujem avto: uporabnost 3 $\to$ 5.
+  \item Za plezališča uporabim spletno bazo smeri: dostopnost 3 $\to$ 5,
+        čas 6\,h $\to$ 4\,h.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\input{tables/what_if.tex}
+\caption{Rezultati kaj-če analize: ocena spremenjene variante pred spremembo in
+po njej, njeno novo mesto ter zmagovalec in njegova ocena.}
+\label{tab:whatif}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{A}: če vrv kupim prej, rezultat modela ni več uporaben. Vrv
+        pade na 72,3 točke in 3. mesto, zmaga avto (72,8). Vrednost te teme je
+        torej vezana na čas: seminar moram narediti, preden vrv kupim.
+  \item \textbf{B}: brez predizbora vrv pade na 5. mesto (68,2). Predizbor
+        (izločitev neustreznih vrvi) je zato nujen del priprave podatkov.
+  \item \textbf{C, D}: avto se z izvozom oglasov dvigne na 75,3. Z dejanskim
+        nakupom se približa na 82,5, a vrv ostane prva (83,1).
+  \item \textbf{E}: boljši podatki dvignejo plezališče na 77,1, a za vrvjo še
+        vedno zaostaja za 6 točk.
+\end{itemize}
+
+Izračunal sem tudi, koliko točk koristnosti bi avto potreboval pri enem samem
+kriteriju, da bi zmagal: zaostanek (10,3) deljeno z globalno utežjo kriterija.
+Pri uporabnosti bi potreboval +71 točk, pri konfliktnosti +73, pri zanimivosti
++79. To je pri vseh kriterijih več, kot jih avto sploh še lahko pridobi
+(npr. uporabnost $50 + 71 > 100$). Avto zato z izboljšavo \emph{enega}
+kriterija ne more zmagati.
+
+\end{document}

@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt, topsep=3pt}
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\contentsname}{Kazalo}
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2em
+\newcounter{q}
+\newcommand{\q}[1]{\par\medskip\refstepcounter{q}\textbf{\theq. #1}\par\nopagebreak}
+\newcommand{\osebno}{$^{\star}$}
+\newcommand{\dodatno}{$^{+}$}
+\title{\textbf{Pripravnik za zagovor}\\[3pt]\large Odločitveni model: izbira teme za seminarsko nalogo}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-14mm}
+
+Oznaki v besedilu:
+\begin{itemize}
+  \item \osebno{} razlog ni zapisan v poročilu, ampak je predlagan. Preveri, ali
+        res drži zate, in ga po potrebi zamenjaj s svojim.
+  \item \dodatno{} številka ni v poročilu. Izračunana je naknadno z istim modelom
+        in istimi podatki.
+\end{itemize}
+
+\tableofcontents
+
+\section{Povzetek za uvod (približno minuta)}
+
+Izbiral sem temo za seminarsko nalogo. Imel sem 11 tem in 10 kriterijev,
+združenih v tri veje: izvedljivost, ustreznost za nalogo in vrednost teme. Eno
+temo sem izločil, ker ne izpolni pogojev naloge, tri pa zato, ker so manjvredne.
+Ostalo jih je sedem. Vrednosti sem s funkcijami koristnosti preslikal na 0--100,
+uteži določil z metodo swing in variante ocenil z linearnim modelom. Zmagala je
+plezalna vrv s 83,1 točke, alternativa je rabljen avto z 72,8. Analiza
+občutljivosti kaže, da je izbira stabilna. Zmagovalec se zamenja, če vrv kupim
+pred oddajo ali če izpustim predizbor vrvi.
+
+\subsection*{Številke, ki jih moraš znati}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Variante & 11 na začetku, $-1$ neustrezna, $-3$ manjvredne $= 7$ (zahtevanih je 5) \\
+Vrstni red & vrv 83,1; avto 72,8; prenosnik 72,4; plezališče 70,4; ogrevanje 69,0; socialno omrežje 60,5; magisterij 58,6 \\
+Uteži vej & ustreznost 41,7\,\%, vrednost teme 33,3\,\%, izvedljivost 25,0\,\% (swing 100 / 80 / 60) \\
+Najtežji listi & uporabnost 14,5\,\%, konfliktnost 14,1\,\%, čas 13,2\,\%, zanimivost 13,0\,\% \\
+Veje vrvi & izvedljivost 82,1; ustreznost 85,0; vrednost teme 81,5 \\
+Veje avta & izvedljivost 86,8; ustreznost 89,6; vrednost teme 41,3 \\
+Kje vrv izgubi & izvedljivost nad 60\,\%, ustreznost nad 75\,\%, vrednost teme pod 16\,\% \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Izračun na roko: plezalna vrv}
+\begin{align*}
+\text{izvedljivost} &= 0{,}474\cdot 100 + 0{,}526\cdot 66 = 82{,}1\\
+\text{ustreznost} &= 0{,}169\cdot 88{,}8 + 0{,}051\cdot 70 + 0{,}203\cdot 60 + 0{,}339\cdot 90 + 0{,}237\cdot 100 = 85{,}0\\
+\text{vrednost teme} &= 0{,}435\cdot 100 + 0{,}391\cdot 75 + 0{,}174\cdot 50 = 81{,}5\\
+\text{skupaj} &= 0{,}250\cdot 82{,}1 + 0{,}417\cdot 85{,}0 + 0{,}333\cdot 81{,}5 = 83{,}1
+\end{align*}
+
+\section{Kako deluje vsaka metoda in zakaj sem jo uporabil}
+
+\subsection{Izločanje neustreznih variant}
+\textbf{Kako deluje.} Varianta, ki krši trdo omejitev, izpade ne glede na ostale
+vrednosti.\\
+\textbf{Zakaj.} V linearnem modelu lahko dobra vrednost nadomesti slabo. Pogoja
+naloge pa ni mogoče nadomestiti z zanimivostjo, zato mora biti omejitev.
+
+\subsection{Manjvredne variante (dominanca)}
+\textbf{Kako deluje.} A je manjvredna od B, če je B povsod vsaj enako dobra in
+vsaj pri enem kriteriju strogo boljša.\\
+\textbf{Zakaj.} Taka varianta ne more prehiteti B pri nobenih utežeh. Izločim jo
+lahko, še preden se odločim o utežeh. Primerjam koristnosti, ker je v njih smer
+kriterija že upoštevana.
+
+\subsection{Funkcije koristnosti}
+\textbf{Kako delujejo.} Ure, odstotke in ocene pretvorijo na skupno lestvico
+0--100, da jih je mogoče seštevati. Oblika funkcije pove, koliko mi pomeni
+posamezna sprememba.
+
+\begin{tabularx}{\textwidth}{@{}p{2.6cm}p{3.7cm}X@{}}
+\toprule
+Tip & Kriteriji & Zakaj \\
+\midrule
+linearna & uporabnost, zanimivost, originalnost, delež kvantitativnih & Vsak korak mi pomeni približno enako. Nimam razloga za bolj zapleteno obliko. \\
+kvadratna & čas zbiranja & Prvih nekaj ur je pričakovanih, vsaka naslednja pa boli bolj: 2 $\to$ 4\,h stane 8 točk, 8 $\to$ 10\,h pa 25. \\
+odsekoma linearna & št. variant, št. kriterijev & Pomembni so pragovi (5 variant, 10 kriterijev), pri variantah pa obstaja optimum 8--12. \\
+diskretna (MACBETH) & dostopnost, konfliktnost, kaj-če & Vrednosti so opisne ravni, razmiki med njimi pa niso enaki. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{MACBETH (poenostavljen)}
+\textbf{Kako deluje.} Namesto številk z besedami opišem razliko v privlačnosti med
+ravnema: zelo šibka = 1, šibka = 2, zmerna = 3, močna = 4, zelo močna = 5,
+ekstremna = 6. Kategorije seštejem in normiram na 0--100.\\
+\textbf{Primer.} Dostopnost: zmerna, močna, zmerna, šibka $= 3+4+3+2 = 12$.
+Raven 2 dobi $3/12 = 25$, raven 3 dobi $7/12 = 58$, raven 4 dobi $10/12 = 83$,
+raven 5 pa 100.\\
+\textbf{Zakaj.} Lažje utemeljim besedo ``močna razlika'' kot
+število 58.\\
+\textbf{Kaj je poenostavljeno.} Pravi MACBETH primerja \emph{vse} pare, preveri
+skladnost sodb in lestvico izračuna z linearnim programom. Jaz primerjam le
+sosednje ravni. Zato neskladnosti ne morem zaznati.
+
+\subsection{Metoda swing (uteži)}
+\textbf{Kako deluje.} Predstavljam si, da so vsi kriteriji v vozlišču na
+najslabši vrednosti. Vprašam se, katerega bi najprej dvignil na najboljšo.
+Ta dobi 100 točk, ostali sorazmerno manj. Točke normiram, da je vsota 1.\\
+\textbf{Primer.} Izvedljivost: čas 100, dostopnost 90. Uteži sta
+$100/190 = 52{,}6\,\%$ in $90/190 = 47{,}4\,\%$. Globalna utež časa je
+$0{,}25 \cdot 0{,}526 = 13{,}2\,\%$.\\
+\textbf{Zakaj.} Upošteva \emph{razpon} med variantami, ne samo splošne
+pomembnosti. Delam po vozliščih, zato naenkrat primerjam največ pet kriterijev
+namesto desetih.
+
+\subsection{Linearni hierarhični model (utežena vsota)}
+\textbf{Kako deluje.} Vrednost vozlišča je utežena vsota koristnosti otrok,
+$V = \sum_i w_i u_i$. Računam od listov proti korenu.\\
+\textbf{Zakaj.}
+\begin{itemize}
+  \item Kriteriji se smejo nadomeščati: malo več časa sprejmem za bolj uporabno
+        temo. To je točno predpostavka utežene vsote.
+  \item Vsako razliko lahko razstavim na prispevke kriterijev, zato znam pojasniti,
+        zakaj je nekdo zmagal.
+  \item Občutljivost je preprosta, ker je ocena linearna v uteži.
+  \item Ni verjetnosti in zaporednih odločitev, zato odločitveno drevo ni potrebno.
+\end{itemize}
+\textbf{Slabosti.} Dobra vrednost lahko skrije slabo, kriteriji pa morajo biti
+približno neodvisni. Prvo ublažim z omejitvami, drugo z izbiro kriterijev.
+
+\subsection{Map diagram}
+\textbf{Kako deluje.} Os $x$ je izvedljivost, os $y$ korist (ustreznost in vrednost
+teme). Na učinkoviti meji so variante, od katerih ni nobena druga boljša na obeh
+oseh: vrv, avto in prenosnik.\\
+\textbf{Zakaj.} Skupna ocena skrije, \emph{od kod} točke pridejo. Diagram pokaže,
+da bi za lažjo izvedbo žrtvoval 15--18 točk koristi.
+
+\subsection{Analiza občutljivosti}
+\textbf{Kako deluje.} Eno utež spreminjam od 0 do 100\,\%, ostale se sorazmerno
+prilagodijo. Vsaka varianta je premica, v presečišču premic pa se zamenja
+zmagovalec.\\
+\textbf{Zakaj.} Uteži so subjektivne. Preveriti moram, ali rezultat visi na eni
+točno določeni številki.
+
+\subsection{Kaj-če analiza}
+\textbf{Kako deluje.} Uteži pustim, spremenim \emph{vrednost} kriterija in model
+izračunam znova.\\
+\textbf{Razlika.} Občutljivost sprašuje ``kaj, če imam drugačne preference'',
+kaj-če pa ``kaj, če se spremenijo okoliščine''.
+
+\section{Zakaj ne katera druga metoda}
+
+\begin{tabularx}{\textwidth}{@{}p{3.3cm}XX@{}}
+\toprule
+Metoda & Kako deluje & Zakaj ne \\
+\midrule
+Leksikografska & Odloči najpomembnejši kriterij, naslednji šteje le pri izenačenju. & Uporabnost bi odločila skoraj vse, ostalih devet kriterijev bi bilo nepomembnih. (Izbere vrv.) \\
+Maximin & Izbere varianto z najboljšo najslabšo vrednostjo. & Preveč pesimistična, gleda en sam kriterij in ne pozna uteži. (Izbere vrv.) \\
+Maximax & Izbere varianto z najboljšimi najvišjimi vrednostmi. & Preveč optimistična, spregleda slabosti. (Izbere prenosnik.) \\
+Povprečni rang & Variante rangira po vsakem kriteriju in range povpreči. & Vsi kriteriji štejejo enako, velikost razlik se izgubi. (Prenosnik 3,25, avto 3,35, vrv 3,50.) \\
+AHP & Vse primerja v parih na lestvici 1--9. & Za 7 variant in 10 kriterijev je to 21 parov na kriterij, torej 210 primerjav samo za variante. Dodana varianta lahko obrne vrstni red. \\
+TOPSIS & Meri razdaljo do idealne in najslabše možne točke. & Uteži vseeno potrebuje, rezultat (razdalja) pa je težje razložiti. \\
+ELECTRE, PROMETHEE & Variante primerjajo v parih s pragovi preferenc. & Dodatne parametre bi moral utemeljiti, nimam pa potrebe po neprimerljivih variantah. \\
+Zmnožek (geometrijski) & Koristnosti množi, ena ničla uniči oceno. & Avto in prenosnik imata originalnost 0 in bi dobila oceno 0, čeprav originalnost ni nujna. \\
+Odločitveno drevo & Računa pričakovano vrednost z verjetnostmi. & Primerno za negotove izide in zaporedne odločitve. Tu gre za izbor po več kriterijih. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Pozor.} Prve štiri metode so implementirane v kodi (\texttt{methods.py}),
+v oddanem poročilu pa jih ni. Če pogovor nanese nanje, povej tudi, da maximax in
+povprečni rang izbereta prenosnik.
+
+\section{Zakaj te variante, kriteriji in uteži}
+
+\subsection{Variante}
+Skupni razlog: želel sem raznolike teme, od tipičnih do neobičajnih, da se med
+seboj zares razlikujejo.\osebno
+
+\begin{tabularx}{\textwidth}{@{}p{3.1cm}X@{}}
+\toprule
+Varianta & Zakaj je med kandidati in kaj pokaže \\
+\midrule
+Plezalna vrv & Nakup, ki ga trenutno res izbiram. Javne specifikacije, 15 vrvi po predizboru. \\
+Rabljen avto & Klasična tema: veliko merljivih podatkov, a neoriginalna (1). \\
+Prenosnik & Najlažje izvedljiva med vodilnimi temami, vendar zame malo uporabna (2). \\
+Plezališče & Najbolj zanimiva in originalna (5, 5), slabši podatki. \\
+Ogrevanje & Največja konfliktnost (5): investicija proti letnim stroškom. \\
+Magisterij & Realna študijska odločitev,\osebno{} vendar le 5 variant. \\
+Socialno omrežje & Najmanj časa (3\,h), a le 30\,\% merljivih kriterijev. \\
+Praksa & Zelo uporabna (5), podatki pa slabo dostopni. Manjvredna od vrvi. \\
+Stanovanje & Manjvredno od ogrevanja, vendar tesno (89 proti 90 pri št. variant). \\
+Telefon & Manjvreden od prenosnika. \\
+AI asistent & Le 9 kriterijev, zato neustrezen. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Kriteriji}
+Izhajal sem iz treh vprašanj: \emph{ali lahko to naredim} (izvedljivost),
+\emph{ali bo naloga dobra} (ustreznost) in \emph{ali mi kaj pomeni} (vrednost
+teme).
+
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}X@{}}
+\toprule
+Kriterij & Zakaj je v modelu \\
+\midrule
+Dostopnost podatkov & Brez javnih podatkov bi ocenjeval na pamet. \\
+Čas zbiranja & Čas za podatke vzamem analizi in poročilu. \\
+Št. variant & Pogoj naloge in rezerva za manjvredne variante; preveč jih pomeni nepregledne grafe. \\
+Št. kriterijev & Pogoj naloge; nekaj rezerve nad 10 je dobrodošlo. \\
+Delež kvantitativnih & Merljivi podatki so objektivnejši od ocen. \\
+Konfliktnost & Brez nasprotij ena varianta prevlada in analiza je prazna. \\
+Možnost kaj-če & Naloga zahteva kaj-če z realnimi spremembami. \\
+Uporabnost & Naloga priporoča realen problem; rezultat želim uporabiti. \\
+Zanimivost & Vpliva na motivacijo in kakovost dela. \\
+Originalnost & Lep dodatek, zato ima nizko utež. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Izpuščena kriterija.} Aktualnost se prekriva z uporabnostjo (dvojno
+štetje). Razumljivost za bralca bi bila edini list svojega vozlišča.
+
+\subsection{Uteži}
+\begin{itemize}
+  \item \textbf{Ustreznost 100:} ocenjuje se analiza, zato je ta veja prva.
+  \item \textbf{Vrednost teme 80:} blizu, ker z uporabno temo delam bolje, vendar
+        ne nadomesti dobre analize.
+  \item \textbf{Izvedljivost 60:} med najlažjo in najtežjo temo je le nekaj ur
+        razlike.
+  \item \textbf{Čas 100, dostopnost 90:} skoraj enako pomembna; obe določata, koliko
+        dela imam s podatki.
+  \item \textbf{Konfliktnost 100, kaj-če 70, kvantitativnost 60, št. variant 50,
+        št. kriterijev 15:} najprej to, kar omogoča analizo, nazadnje to, kar je
+        med temami skoraj enako.
+  \item \textbf{Uporabnost 100, zanimivost 90, originalnost 40:} uporabnost in
+        zanimivost vplivata name, originalnost pa ni cilj sama po sebi.
+\end{itemize}
+
+\section{Šibke točke modela}
+
+Bolje je, da jih priznaš in takoj poveš, kakšen je njihov vpliv.
+
+\begin{enumerate}
+  \item \textbf{Ocene 1--5 so moje, vrv pa je tema, ki me že zanima.} Vrv ima
+        prednost prav pri subjektivnih kriterijih. Preizkus:\dodatno{} če uporabnost vrvi
+        znižam s 5 na 4 in zanimivost s 4 na 3, ima še vedno 76,2 in zmaga. Pri
+        uporabnosti 3 ima 75,9 in zmaga, pri uporabnosti 2 pa zmaga avto (scenarij A).
+  \item \textbf{Swing in lestvici se ne ujemata povsem.} Swing primerja najslabšo
+        in najboljšo vrednost \emph{med variantami}, moje funkcije pa pri nekaterih
+        kriterijih ne gredo od 0 do 100. Število kriterijev ima koristnosti le
+        70--95, zato je njegov majhni razpon upoštevan dvakrat: v nizki uteži in v
+        lestvici. Strogo bi moral vsako lestvico raztegniti na 0--100. Če to
+        naredim za sedem preostalih variant,\dodatno{} vrv še vedno zmaga (70,4),
+        druga pa sta prenosnik (61,5) in avto (58,9).
+  \item \textbf{Nekateri kriteriji so povezani.} Pri sedmih variantah sta delež
+        kvantitativnih in kaj-če močno povezana (korelacija 0,86).\dodatno{} Merita
+        različni stvari, a se pri mojih temah pojavljata skupaj.
+  \item \textbf{Občutljivost spreminja samo eno utež naenkrat.} Preizkus z 
+        naključnim spreminjanjem vseh točk swing za $\pm 50\,\%$:\dodatno{} vrv zmaga
+        v 99,4\,\% od 100\,000 poskusov. Pri popolnoma naključnih utežeh zmaga v
+        približno 54\,\%, torej uteži niso nepomembne.
+  \item \textbf{Dominanca stanovanja je tesna.} Pri 14 namesto 15 oglasih ne bi
+        bilo več manjvredno.\dodatno{} Na zmagovalca to ne vpliva, saj bi imelo
+        stanovanje okoli 65 točk.
+  \item \textbf{AI asistent bi bil brez omejitve drugi.} Dobil bi 80,6
+        točke.\dodatno{} Izločitev torej ni nepomembna, zato moraš znati
+        utemeljiti, zakaj ima le 9 kriterijev.
+\end{enumerate}
+
+\section{Vprašanja in odgovori}
+
+\subsection*{Problem in variante}
+
+\q{Zakaj si za temo izbral ravno izbiro teme?}
+Ker je bila to realna odločitev, pred katero sem takrat stal. Naloga priporoča
+problem, s katerim se trenutno soočaš. Izpolni tudi pogoje: 10 kriterijev in 7
+nemanjvrednih variant.
+
+\q{Model je izbral plezalno vrv. Zakaj potem nisi naredil seminarja o vrvi?}
+Ta seminar je odločitev o temi, vrv pa je njen rezultat. Model za vrv bi bil
+naslednji korak: kriterije imam že naštete, predizbor pa zoži 62 vrvi na
+15.\osebno
+
+\q{Zakaj ravno te teme? Kako veš, da nisi kakšne izpustil?}
+Vključil sem teme, ki bi jih res lahko izvedel, in pazil, da so različne. Popolnega
+seznama ni mogoče narediti. Novo temo pa lahko dodam kot vrstico v podatkih in
+model poženem znova.
+
+\q{Zakaj si AI asistenta sploh vključil, če ne izpolnjuje pogojev?}
+Ker je tema zanimiva (5), hkrati pa sem v modelu želel tudi primer neustrezne
+variante, ki pokaže, čemu služi trda omejitev. Kriterijev zato nisem umetno
+dopolnjeval do deset.\osebno
+
+\q{Bi lahko za AI asistenta našel še deseti kriterij?}
+Verjetno da. Študentski popust sem zavrgel, ker je že v mesečni ceni. Z drugim
+smiselnim kriterijem bi bila tema ustrezna in bi bila blizu vrha, saj bi že brez
+omejitve dobila 80,6.\dodatno{} Izločitev velja za moj nabor kriterijev.
+
+\q{Zakaj manjvredne variante izločiš? Saj bi tako ali tako izgubile.}
+Res, zmagovalca ne spremenijo. Izločim jih, ker so grafi preglednejši in ker
+naloga zahteva pet \emph{nemanjvrednih} variant, zato moram vedeti, katere so.
+
+\q{Zakaj dominance ne preverjaš na surovih vrednostih?}
+Ker pri številu variant več ni vedno bolje. Ogrevanje s 7 variantami (90) je
+malenkost boljše od stanovanja s 15 (89). Koristnosti to že upoštevajo.
+
+\subsection*{Kriteriji in drevo}
+
+\q{Zakaj ravno ti kriteriji?}
+Izpeljal sem jih iz treh vprašanj: ali temo lahko izvedem, ali omogoča dobro
+analizo in ali mi kaj pomeni. Srednja veja izhaja neposredno iz navodil naloge.
+
+\q{Zakaj hierarhija in ne deset kriterijev v eni vrsti?}
+Uteži lažje določim znotraj majhnih, sorodnih skupin. Poleg tega vidim rezultat po
+vejah: pri avtu takoj opazim, da je šibka vrednost teme (41,3).
+
+\q{Ali kakšno stvar šteješ dvakrat?}
+Na to sem pazil: aktualnost sem zato izpustil, število variant pa na desni pada
+počasi, ker delo že meri čas. Nekaj povezanosti ostane, na primer med deležem
+kvantitativnih kriterijev in kaj-če, vendar merita različni lastnosti.
+
+\q{Število variant in kriterijev sta omejitev in kriterij hkrati. Zakaj?}
+Omejitev pove, ali je tema sploh dovoljena. Kriterij pove, koliko rezerve ima nad
+mejo. Pri natanko 5 variantah ena manjvredna že podre pogoj, pri desetih ne.
+
+\q{Zakaj obdržiš število kriterijev, če ima utež le 2\,\%?}
+Ker je povezan s pogojem naloge in je del popolnega opisa teme. Na rezultat res
+skoraj ne vpliva: razlika med temami je največ pol točke skupne ocene.
+
+\q{Kako si določil ocene 1--5?}
+To so moje ocene po opisani lestvici, na primer originalnost 1 = šolski primer,
+5 = neobičajna tema. Število in delež kvantitativnih kriterijev pa sta preštana iz
+seznama kriterijev vsake teme. Ker so ocene subjektivne, sem naredil kaj-če.
+
+\subsection*{Funkcije koristnosti}
+
+\q{Zakaj niso vse funkcije linearne?}
+Ker vsaka enota ne pomeni enako. Dve dodatni uri na začetku skoraj ne štejeta, dve
+uri blizu roka pa zelo. Z linearnim časom vrv vseeno zmaga (79,9 proti
+69,5).\dodatno
+
+\q{Zakaj kvadratna funkcija in zakaj ravno 12 ur?}
+Potrebujem padec, ki se pospešuje, in kvadratna je najpreprostejša taka funkcija.
+Pri 12 urah bi zmanjkalo časa za analizo, zato je tam koristnost 0. To je moja
+presoja.
+
+\q{Zakaj ima število variant optimum?}
+Pri 5 ni rezerve, pri 40 so grafi nepregledni. 8--12 je dovolj za primerjavo in še
+pregledno.
+
+\q{Zakaj MACBETH in zakaj samo pri treh kriterijih?}
+Tam so vrednosti opisne in koraki niso enaki. Pri konfliktnosti je preskok z 2 na 3
+bistven, s 4 na 5 pa skoraj nepomemben. Pri zanimivosti in podobnih mi vsak korak
+pomeni približno enako, zato zadošča linearna funkcija.
+
+\q{Je to pravi MACBETH?}
+Ne, je poenostavitev in tako je tudi opisana v poročilu. Pravi primerja vse pare,
+preveri skladnost in reši linearni program. Pri lestvicah s 3--5 ravnmi se mi je
+zdela primerjava sosednjih dovolj. Tudi če namesto nje uporabim enake korake, vrv
+zmaga (81,0 proti 70,7).\dodatno
+
+\subsection*{Uteži}
+
+\q{Zakaj swing in ne neposredno določene uteži?}
+Če samo rečem ``ta kriterij je 20\,\%'', ne upoštevam, koliko se variante pri njem
+razlikujejo. Swing me prisili, da ocenim konkretno izboljšavo od najslabše do
+najboljše.
+
+\q{Zakaj swing in ne AHP?}
+AHP zahteva primerjave v parih in preverjanje skladnosti. Swing potrebuje eno
+oceno na kriterij, je preglednejši in se neposredno ujema z linearnim modelom.
+
+\q{Zakaj je ustreznost pomembnejša od vrednosti teme?}
+Ker se ocenjuje naloga. Še tako zanimiva tema brez nasprotij med kriteriji da
+prazno analizo. Razmerje ni kritično: vrv ostane prva, dokler ima vrednost teme
+nad 16\,\%.
+
+\q{Kaj, če bi bile vse uteži enake?}
+Vrv še vedno zmaga: 80,0, drugi je prenosnik s 73,2.\dodatno
+
+\q{Si uteži nastavil tako, da zmaga vrv?}
+Najmočnejši odgovor je stabilnost: vrv zmaga tudi pri enakih utežeh in pri
+99,4\,\% naključnih sprememb za $\pm 50\,\%$.\dodatno{} Priznam pa, da je vrv tema,
+ki me zanima, in da se to pozna v ocenah uporabnosti in zanimivosti.
+
+\subsection*{Model in rezultat}
+
+\q{Zakaj linearni model in ne kakšen drug?}
+Ker se moji kriteriji smejo nadomeščati, ker lahko vsako točko razložim in ker je
+občutljivost preprosta. Tam, kjer nadomeščanje ni dovoljeno, uporabim omejitev.
+
+\q{Kaj je glavna slabost linearnega modela?}
+Kompenzacija: avto je drugi, čeprav ima originalnost 0. Pri meni je to sprejemljivo,
+ker originalnost ni pogoj. Vrv pa nima nobene koristnosti pod 50, zato ne zmaga s
+skrivanjem slabosti.
+
+\q{Bi druga metoda dala drugačen rezultat?}
+Leksikografska in maximin prav tako izbereta vrv. Maximax in povprečni rang
+izbereta prenosnik, ker prvi gleda le najboljše vrednosti, drugi pa šteje vse
+kriterije enako in ne upošteva velikosti razlik.
+
+\q{Zakaj vrv premaga avto?}
+Zaradi vrednosti teme: uporabnost +7,3, zanimivost +3,3, originalnost +2,9. Avto
+nazaj dobi le 3,1 točke pri času, številu variant in kriterijev ter merljivosti.
+
+\q{Zakaj je alternativa avto in ne prenosnik ali plezališče?}
+Avto je drugi in ima drugačen profil od vrvi: odlične podatke, a malo osebne
+vrednosti. Prenosnik mu je skoraj enak (72,4). Razlika med njima je le 0,4 točke,
+zato ne trdim, da je avto zanesljivo boljši. Plezališče je četrto.
+
+\q{Katera je največja slabost vrvi?}
+Ima natanko 10 kriterijev, torej brez rezerve. Če bi enega zavrgel, bi bila tema
+neustrezna. ``Dry'' in ``fully dry'' sta si podobna, barva pa je skoraj nepomembna.
+
+\subsection*{Analiza}
+
+\q{Kako veš, da je rezultat stabilen?}
+Pri osnovnih kriterijih bi se morala utež vsaj potrojiti, pri vejah pa skoraj
+podvojiti ali prepoloviti, da bi zmagal kdo drug. To so velike spremembe.
+
+\q{Kateri kriterij je najobčutljivejši?}
+V odstotnih točkah originalnost: s 6 na 25\,\%, potem zmaga plezališče. Relativno,
+torej po razmerju, pa čas zbiranja: s 13 na 41\,\%, približno trikratnik, potem
+zmaga prenosnik. Med vejami je najbližje meji vrednost teme (s 33 na 16\,\%).
+
+\q{Kaj se zgodi z ostalimi utežmi, ko spreminjaš eno?}
+Sorazmerno se prilagodijo, da je vsota 1 in razmerja med njimi ostanejo enaka:
+$\text{ocena}(w) = w\,v + \frac{1-w}{1-w_0}(S - w_0 v)$. Tu je $v$ koristnost pri
+tem kriteriju, $S$ trenutna ocena in $w_0$ trenutna utež.
+
+\q{Kaj pomeni učinkovita meja?}
+Za temo na meji ne obstaja druga, ki bi bila hkrati lažje izvedljiva in
+koristnejša. Na njej so vrv, avto in prenosnik.
+
+\q{Zakaj ravno ti kaj-če scenariji?}
+Spreminjal sem le to, kar se v resnici lahko spremeni: nakup vrvi pred oddajo,
+opustitev predizbora, boljši vir podatkov. Originalnosti teme ne morem spremeniti.
+
+\q{Kdaj vrv izgubi?}
+Če jo kupim prej, pade na 72,3 in zmaga avto z 72,8. Če zbiram podatke za vseh
+62 vrvi, pade na 68,2 in peto mesto.
+
+\q{Kaj bi moral avto izboljšati, da zmaga?}
+Z enim samim kriterijem ne more: pri uporabnosti bi potreboval +71 točk, do vrha
+pa jih ima le 50. Tudi s hitrejšim zbiranjem in dejanskim nakupom pride le na 82,5.
+
+\subsection*{Izvedba}
+
+\q{Zakaj Python in ne Hiview?}
+Naloga dovoli oboje. V Pythonu je vsak korak viden, občutljivost izračunam za vsa
+vozlišča naenkrat, ob spremembi podatkov pa se vse tabele in grafi ustvarijo
+znova. Slabost je, da sem moral metode implementirati sam.
+
+\q{Kako veš, da je izračun pravilen?}
+Skupno oceno vrvi lahko preverim na roko (poglavje 1). Koda preveri še, da je vsak
+kriterij natanko enkrat v drevesu in da se podatki ujemajo s seznami kriterijev.
+
+\q{Kaj bi naredil drugače?}
+Lestvice bi raztegnil na dejanski razpon, da bi se ujemale s swing. Uporabil bi
+polni MACBETH s preverjanjem skladnosti, ocene 1--5 pa bi dal oceniti še komu.
+
+\q{Si si pri nalogi pomagal z orodji ali umetno inteligenco?}
+Odgovori po resnici: povej, pri čem si si pomagal in kaj si določil sam. Nato
+pokaži razumevanje, na primer z izračunom ocene vrvi na roko.
+
+\section{Zadnje ponavljanje}
+\begin{itemize}
+  \item Na ``zakaj'' odgovori v treh korakih: \emph{kaj potrebujem}, \emph{zakaj
+        metoda to da}, \emph{kaj je njena slabost}.
+  \item Subjektivnost priznaj in takoj navedi preizkus stabilnosti.
+  \item Za številke z oznako \dodatno{} povej, da si jih preveril naknadno in da
+        niso v poročilu.
+  \item Na papir znaj izračunati: eno lestvico MACBETH, eno globalno utež in skupno
+        oceno vrvi.
+\end{itemize}
+\end{document}

@@ -1,0 +1,12 @@
+id,variant,data_availability,data_collection_time_h,num_variants,num_criteria,quantitative_share_pct,criteria_conflict,what_if,usefulness,interest,originality
+used_car,Rabljen avto,5,6,12,12,67,4,yes,3,3,1
+laptop,Prenosnik,5,4,10,12,83,4,yes,2,3,1
+internship,Podjetje za delovno prakso,2,10,6,10,30,4,partial,5,4,3
+masters_program,Magistrski program,4,8,5,11,45,3,partial,4,3,2
+apartment,Najem stanovanja v Ljubljani,4,8,15,11,64,4,yes,2,3,2
+climbing_crag,Plezališče za vikend izlet,3,6,8,10,50,4,partial,2,5,5
+smartphone,Pametni telefon,5,4,10,10,80,3,yes,1,2,1
+social_network,Socialno omrežje,4,3,9,10,30,3,partial,2,3,3
+home_heating,Sistem ogrevanja hiše,4,8,7,12,75,5,yes,2,3,3
+ai_assistant,AI asistent za študij/programiranje,4,4,7,9,56,4,yes,4,5,2
+climbing_rope,Plezalna vrv,5,7,15,10,60,4,yes,5,4,3

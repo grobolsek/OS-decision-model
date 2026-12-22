@@ -1,0 +1,176 @@
+# Base criteria of each topic (variant).
+# q = quantitative (measurable number), k = qualitative (rating 1-5, yes/no, category)
+# num_variants = realistic number of variants after removing unacceptable ones (hard constraints of the topic)
+
+used_car:
+  name: Rabljen avto
+  num_variants: 12         # ads in my price range (Golf, Octavia, Focus ...)
+  criteria:
+    - [cena (€), q]
+    - [letnik, q]
+    - [prevoženi km, q]
+    - [poraba (l/100 km), q]
+    - [moč (kW), q]
+    - [prostornina prtljažnika (l), q]
+    - [letno zavarovanje (€), q]
+    - [oddaljenost prodajalca (km), q]
+    - [stanje vozila, k]
+    - [servisna knjiga, k]
+    - [zanesljivost znamke/modela, k]
+    - [emisijski razred (Euro), k]
+
+laptop:
+  name: Prenosnik
+  num_variants: 10         # models up to ~1200 €
+  criteria:
+    - [cena (€), q]
+    - [zmogljivost CPU (benchmark), q]
+    - [RAM (GB), q]
+    - [SSD (GB), q]
+    - [teža (kg), q]
+    - [baterija (h), q]
+    - [velikost zaslona (")", q]
+    - [svetlost zaslona (nit), q]
+    - [garancija (leta), q]
+    - [število priključkov, q]
+    - [podpora za Linux, k]
+    - [kakovost tipkovnice/ohišja, k]
+
+internship:
+  name: Podjetje za delovno prakso
+  num_variants: 6          # companies that accept FRI students
+  criteria:
+    - [plačilo (€/h), q]
+    - [čas vožnje (min), q]
+    - [velikost podjetja (št. zaposlenih), q]
+    - [delo na daljavo, k]
+    - [ujemanje tehnologij, k]
+    - [mentorstvo, k]
+    - [možnost zaposlitve po praksi, k]
+    - [ugled podjetja, k]
+    - [fleksibilnost urnika, k]
+    - [zanimivost področja dela, k]
+
+masters_program:
+  name: Magistrski program
+  num_variants: 5          # FRI RI, FRI MM, FE, FMF, abroad
+  criteria:
+    - [šolnina (€), q]
+    - [oddaljenost (km), q]
+    - [trajanje (leta), q]
+    - [mesto na lestvicah (ranking), q]
+    - [mesečni stroški bivanja (€), q]
+    - [jezik izvajanja, k]
+    - [ujemanje izbirnih predmetov, k]
+    - [možnost dela ob študiju, k]
+    - [delež projektnega dela, k]
+    - [zaposljivost po študiju, k]
+    - [vpisni pogoji, k]
+
+apartment:
+  name: Najem stanovanja v Ljubljani
+  num_variants: 15         # ads in Ljubljana within budget
+  criteria:
+    - [najemnina (€), q]
+    - [površina (m²), q]
+    - [čas do FRI (min), q]
+    - [čas do službe (min), q]
+    - [obratovalni stroški (€/mes), q]
+    - [varščina (€), q]
+    - [nadstropje, q]
+    - [opremljenost, k]
+    - [parkirišče, k]
+    - [balkon, k]
+    - [stanje stanovanja, k]
+
+climbing_crag:
+  name: Plezališče za vikend izlet
+  num_variants: 8          # Osp, Mišja peč, Črni Kal, Kotečnik, Bitnje, Paklenica, Arco, Kompas
+  criteria:
+    - [čas vožnje (min), q]
+    - [število smeri, q]
+    - [število smeri v mojem razponu ocen, q]
+    - [povprečna dolžina smeri (m), q]
+    - [dostop od parkirišča (min), q]
+    - [orientacija stene (sonce/senca), k]
+    - [kakovost skale, k]
+    - [gneča, k]
+    - [plezljivost ob dežju, k]
+    - [opremljenost/varnost sidrišč, k]
+
+smartphone:
+  name: Pametni telefon
+  num_variants: 10         # models up to ~600 €
+  criteria:
+    - [cena (€), q]
+    - [zmogljivost (benchmark), q]
+    - [RAM (GB), q]
+    - [shramba (GB), q]
+    - [baterija (mAh), q]
+    - [teža (g), q]
+    - [leta posodobitev, q]
+    - [velikost zaslona (")", q]
+    - [kakovost kamere, k]
+    - [ekosistem, k]
+
+social_network:
+  name: Socialno omrežje
+  num_variants: 9          # Instagram, TikTok, X, Facebook, LinkedIn, Reddit, Bluesky, Mastodon, Threads
+  criteria:
+    - [število aktivnih uporabnikov, q]
+    - [število mojih znancev na omrežju, q]
+    - [poraba podatkov/baterije, q]
+    - [zasebnost, k]
+    - [količina oglasov, k]
+    - [kakovost vsebin, k]
+    - [zasvojljivost, k]
+    - [decentraliziranost/odprtost, k]
+    - [uporabnost za kariero, k]
+    - [ciljna starostna skupina, k]
+
+home_heating:
+  name: Sistem ogrevanja hiše
+  num_variants: 7          # heat pump air/ground/water, pellets, firewood, gas, district heating
+  criteria:
+    - [investicija (€), q]
+    - [letni strošek energije (€), q]
+    - [subvencija (€), q]
+    - [izkoristek (COP/%), q]
+    - [emisije CO2 (kg/leto), q]
+    - [življenjska doba (leta), q]
+    - [potreben prostor (m²), q]
+    - [vzdrževanje (h/leto), q]
+    - [hrup (dB), q]
+    - [odvisnost od dobave goriva, k]
+    - [udobje upravljanja, k]
+    - [primernost za obstoječe radiatorje, k]
+
+ai_assistant:
+  name: AI asistent za študij/programiranje
+  num_variants: 7          # ChatGPT, Claude, Gemini, Copilot, Cursor, Perplexity, Le Chat
+  criteria:
+    - [mesečna cena (€), q]
+    - [rezultat na benchmarku (npr. SWE-bench), q]
+    - [kontekstno okno (tokeni), q]
+    - [omejitev uporabe (sporočila/dan), q]
+    - [hitrost odziva (s), q]
+    - [zasebnost podatkov, k]
+    - [integracija z IDE, k]
+    - [CLI/agentni način, k]
+    - [kakovost v slovenščini, k]
+    # 'student discount' removed (covered by monthly price) -> only 9 criteria
+
+climbing_rope:
+  name: Plezalna vrv
+  num_variants: 15         # single ropes 60-70 m, 9.2-9.8 mm, in price range (62 in the shop)
+  criteria:
+    - [cena (€), q]
+    - [dolžina (m), q]
+    - [raztegljivost (%), q]
+    - [teža (g/m), q]
+    - [odpornost - udarna sila (kN), q]
+    - [število padcev (UIAA), q]
+    - [dry, k]
+    - [fully dry, k]
+    - [heat treated, k]
+    - [barva, k]

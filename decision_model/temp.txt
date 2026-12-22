@@ -1,0 +1,11 @@
+                 id                             varianta  dostopnost_podatkov  cas_zbiranja_h  st_variant  st_kriterijev  delez_kvantitativnih_pct  konfliktnost kaj_ce  uporabnost  zanimivost  originalnost
+0              avto                         Rabljen avto                    5               6           8             12                        80             4     da           3           3             1
+1         prenosnik                            Prenosnik                    5               4          10             12                        85             4     da           2           3             1
+2            praksa           Podjetje za delovno prakso                    2              10           5             10                        30             4  delno           5           4             3
+3        magisterij                   Magistrski program                    4               8           5             11                        50             3  delno           4           3             2
+4        stanovanje         Najem stanovanja v Ljubljani                    4               8          12             11                        75             4     da           2           3             2
+5        plezalisce           Plezališče za vikend izlet                    3               6           8             10                        70             4  delno           2           5             5
+6           telefon                      Pametni telefon                    5               4          10             10                        80             3     da           1           2             1
+7  socialno_omrezje                     Socialno omrežje                    4               3           7             10                        40             3  delno           2           3             3
+8         ogrevanje                Sistem ogrevanja hiše                    4               8           6             12                        85             5     da           2           3             3
+9       ai_asistent  AI asistent za študij/programiranje                    4               4           6             10                        60             4     da           4           5             4
